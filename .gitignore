@@ -1,0 +1,26 @@
+# —— 依赖与构建产物 ——
+node_modules/
+dist/
+release/
+release.zip
+*.zip
+
+# —— 运行时数据（含真实命中记录）——
+data/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# —— 敏感配置（含真实 key / QQ 号）——
+# 提交 config.example.json 作为模板；真实 config.json 永不提交
+config.json
+keys.env
+*.env
+
+# —— 编辑器 / 系统 / 工具 ——
+.DS_Store
+.vscode/
+.idea/
+.claude/
+*.tsbuildinfo

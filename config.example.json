@@ -1,0 +1,22 @@
+{
+  "ws": { "host": "0.0.0.0", "port": 5140, "path": "/onebot", "token": "" },
+  "selfId": "你的机器人QQ号",
+  "guildMode": "whitelist",
+  "guilds": ["要管控的群号"],
+  "ignoreUsers": [],
+  "reviewers": ["审核员QQ号1", "审核员QQ号2"],
+  "l1Enabled": true,
+  "l2Enabled": true,
+  "l3Enabled": true,
+  "llm": {
+    "apiKey": "你的阿里云DashScope-Key",
+    "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "model": "qwen-plus",
+    "sampleRate": 1,
+    "minLength": 4,
+    "timeoutMs": 15000
+  },
+  "initialWords": ["测试敏感词"],
+  "dbPath": "data/nosay.db",
+  "dashboard": { "enabled": true, "host": "0.0.0.0", "port": 5141, "token": "" }
+}

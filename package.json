@@ -1,0 +1,27 @@
+{
+  "name": "nosay",
+  "version": "0.2.0",
+  "private": true,
+  "description": "基于 LLBot/OneBot11 的群聊敏感消息检测与人工通知系统（裸 WS 直连）",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "build": "node scripts/build.mjs",
+    "test": "tsx src/test-detect.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.10.0",
+    "mint-filter": "^4.0.3",
+    "opencc-js": "^1.3.1",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.18.1",
+    "@yao-pkg/pkg": "^6.20.0",
+    "esbuild": "^0.28.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}
