@@ -2,6 +2,7 @@
   "name": "nosay",
   "version": "0.2.0",
   "private": true,
+  "license": "MIT",
   "description": "基于 LLBot/OneBot11 的群聊敏感消息检测与人工通知系统（裸 WS 直连）",
   "scripts": {
     "dev": "tsx watch src/main.ts",

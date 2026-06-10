@@ -4,6 +4,8 @@
 
 > **只检测，不处置。** 系统不删消息、不禁言、不踢人，仅在检测到疑似敏感内容时，私聊通知人工审核员。最终是否处理由人决定。
 
+> **English:** nosay is a sensitive-message **detection-and-notify** assistant for QQ groups, built on LLBot / OneBot11. It runs a three-stage pipeline (keyword → regex → LLM) and, on a hit, **only** sends a private message to human reviewers — it never deletes, mutes, or kicks. The human decides. Chinese docs below.
+
 ---
 
 ## 特性
@@ -139,14 +141,55 @@ release/
 
 ---
 
+## 敏感词库来源
+
+本项目**不内置任何敏感词清单**。词库通过 `scripts/import-words.ts` 在运行时从第三方开源项目
+[57ing/Sensitive-word](https://github.com/57ing/Sensitive-word) 下载并导入到本地数据库。
+
+- 词库的版权与内容归原作者所有，请遵循其上游条款使用。
+- 词库内容（尤其分类、收录标准）由上游决定，**本项目不对词库内容本身负责**。
+- 你也可以完全用自己的词库：通过控制台手动添加，或修改导入脚本指向你自己的来源。
+
+---
+
 ## 安全与隐私
 
-- **不提交敏感内容**：`config.json`（含真实 key/QQ）、`data/`（含真实命中记录）、`*.env` 均已被 `.gitignore` 忽略。`src/config.ts` 中的值为占位空值。
-- LLM 会收到群消息文本用于语义判定，请确认符合你的合规要求；可通过 `l3Enabled: false` 关闭，或用 `sampleRate` 降低送审比例。
-- 控制台默认监听 `0.0.0.0`，公网部署务必设置 `dashboard.token` 并配合防火墙。
+- **仓库不含敏感内容**：`config.json`（真实 key/QQ）、`data/`（真实命中记录）、`release/`、`*.env`
+  均已被 `.gitignore` 忽略；`src/config.ts` 中的值为占位空值。请勿将真实配置提交到任何公开仓库。
+- **数据出境提示**：开启 L3 时，群消息文本会发送给阿里云 LLM 用于语义判定。请自行确认这符合你的
+  数据合规要求。可通过 `l3Enabled: false` 完全关闭 LLM，或用 `sampleRate` 降低送审比例。
+- **控制台暴露面**：控制台默认监听 `0.0.0.0`。公网部署务必设置 `dashboard.token` 并配合防火墙；
+  仅本机访问可改为 `dashboard.host: "127.0.0.1"`。
+
+---
+
+## 设计立场（为什么是"通知"而不是"处置"）
+
+群组管理者在很多场景下有内容管理的现实需要，但自动化处置（删消息/禁言）容易误伤、也容易滑向过度审查。
+nosay 的设计刻意把**判断权留给人**：
+
+- 命中只触发**私聊通知**，不对群消息做任何操作；
+- 仅管控**白名单群**（`guildMode: "whitelist"`），不默认全量监听；
+- LLM 层**可关闭**，检测策略与词库**完全由部署者掌控**。
+
+它是审核**辅助**工具，不是自动审查系统。是否、如何处理，由人决定。
+
+---
+
+## 免责声明
+
+本软件按"原样"提供（见 [LICENSE](LICENSE)），仅供学习与合法的群组内容管理辅助用途。
+
+- 使用者须自行确保其使用方式符合所在地区的法律法规及相关平台条款；
+- 使用者对其导入的词库内容、以及消息数据的处理与出境合规负责；
+- 作者不对因使用、滥用或无法使用本软件造成的任何后果承担责任。
+
+请勿将本工具用于非法监控、侵犯他人隐私或任何违法用途。
 
 ---
 
 ## 许可
 
-私有项目，未授权请勿分发。
+[MIT](LICENSE) © 2026 IX968
+
+第三方依赖与词库来源各自遵循其原始许可证。
